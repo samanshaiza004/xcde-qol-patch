@@ -16,9 +16,14 @@ See `docs/XCDE_DynamicFPS_Knowledge.md` for the current research base and offset
 
 ```text
 docs/      Reverse-engineering notes
+include/   Shared headers for runtime patch code
 src/       Runtime patch source code, once implementation starts
 patches/   Optional static validation patches
 ```
+
+## Runtime Target
+
+The intended runtime format is a LayeredExeFS code-injection package that provides `exefs/main.npdm` and a `subsdk` module. The current source code is framework-neutral core logic; an exlaunch/Skyline adapter can be added once the exact build framework is selected.
 
 ## Legal / Content Policy
 
@@ -36,4 +41,4 @@ patches/   Optional static validation patches
 
 ## Development Status
 
-This repository is a clean seed for future implementation work. Source layout, build instructions, and license choice are intentionally minimal until the runtime patch framework is selected.
+This repository is a clean seed for implementation work. Build instructions and license choice are intentionally minimal until the runtime patch framework is selected.
