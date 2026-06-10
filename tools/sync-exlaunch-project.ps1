@@ -1,5 +1,7 @@
 param(
-    [string]$ExlaunchRoot = $env:EXLAUNCH_ROOT
+    [string]$ExlaunchRoot = $env:EXLAUNCH_ROOT,
+    [ValidateSet("Fixed60", "Fixed30", "Fixed120", "Dynamic30_60", "Dynamic30_120")]
+    [string]$Mode = "Fixed60"
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,11 +28,19 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "src\exlaunch\main.cpp") -Destinatio
 
 $configMk = Join-Path $ExlaunchRoot "config.mk"
 if (Test-Path -LiteralPath $configMk) {
+    $modeFlag = switch ($Mode) {
+        "Fixed30" { "-DXCDE_QOL_MODE_FIXED_30" }
+        "Fixed120" { "-DXCDE_QOL_MODE_FIXED_120" }
+        "Dynamic30_60" { "-DXCDE_QOL_MODE_DYNAMIC_30_60" }
+        "Dynamic30_120" { "-DXCDE_QOL_MODE_DYNAMIC_30_120" }
+        default { "-DXCDE_QOL_MODE_FIXED_60" }
+    }
+
     $content = Get-Content -LiteralPath $configMk -Raw
     $content = $content -replace "(?m)^LOAD_KIND\s*:=.*$", "LOAD_KIND := Module"
     $content = $content -replace "(?m)^PROGRAM_ID\s*:=.*$", "PROGRAM_ID := 0100FF500E34A000"
     $content = $content -replace "(?m)^NPDM_JSON\s*:=.*$", "NPDM_JSON := config.json"
-    $content = $content -replace "(?m)^CXX_FLAGS\s*:=.*$", "CXX_FLAGS := -Wno-error=non-c-typedef-for-linkage"
+    $content = $content -replace "(?m)^CXX_FLAGS\s*:=.*$", "CXX_FLAGS := -Wno-error=non-c-typedef-for-linkage $modeFlag"
     Set-Content -LiteralPath $configMk -Value $content -NoNewline
 }
 
@@ -41,4 +51,4 @@ if (Test-Path -LiteralPath $configJson) {
     Set-Content -LiteralPath $configJson -Value $content -NoNewline
 }
 
-"Synced XCDE QoL sources into $programDir"
+"Synced XCDE QoL sources into $programDir with mode $Mode"

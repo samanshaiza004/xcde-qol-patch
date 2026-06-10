@@ -1,0 +1,38 @@
+# Testing Notes
+
+This file records manual test results for local runtime builds. Do not include private paths, save data, logs with personal data, or game files.
+
+## Fixed 60 Timing Test
+
+- Build: `XCDE QoL Patch - Fixed 60 Test`
+- Runtime approach: exlaunch trampoline hook on the measured-delta function.
+- Timing mode: fixed `1/60` delta.
+- UI/layer timing: `LayerManager+0x6C/+0x70` updated for 60 FPS.
+- Present interval: validated with the existing static 60 FPS patch enabled.
+
+Observed result:
+
+- Game boots successfully.
+- Gameplay feels correctly paced at 60 FPS.
+- Cutscenes show no obvious issues.
+- UI does not appear accelerated by eye.
+- No crashes observed during the initial test pass.
+
+Conclusion:
+
+- The measured-delta hook and layer timing correction are viable for the first fixed-60 implementation.
+- Next useful test targets are a dynamic 30-60 mode and/or a fixed-120 timing variant once present interval behavior is controlled or understood for the test environment.
+
+## Dynamic 30-60 Timing Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-60 Test`
+- Runtime approach: same exlaunch measured-delta trampoline hook.
+- Timing mode: measured delta clamped to the 30-60 FPS range.
+- UI/layer timing: `LayerManager+0x6C/+0x70` updated from the effective delta each frame.
+- Present interval: intended to be tested with the existing static 60 FPS patch enabled.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting gameplay validation.

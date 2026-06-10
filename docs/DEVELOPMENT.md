@@ -20,6 +20,14 @@ The adapter expects an exlaunch checkout. Set `EXLAUNCH_ROOT` or pass it explici
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch>
 ```
 
+The sync script supports build-time timing modes:
+
+```powershell
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed60
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed120
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60
+```
+
 The sync script copies:
 
 - `include/xcde_qol/` to `<exlaunch>/source/program/xcde_qol/`

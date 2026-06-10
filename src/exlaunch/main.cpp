@@ -1,22 +1,18 @@
 #include "lib.hpp"
 
+#include "xcde_qol/config.hpp"
 #include "xcde_qol/offsets.hpp"
 #include "xcde_qol/runtime.hpp"
 
 namespace {
 
-xcde::qol::RuntimeConfig g_config{
-    xcde::qol::FpsMode::Fixed60,
-    xcde::qol::kFps30,
-    xcde::qol::kFps60,
-    true,
-};
+constexpr auto kConfig = xcde::qol::config::kRuntimeConfig;
 
 HOOK_DEFINE_TRAMPOLINE(GetMeasuredDeltaHook) {
     static float Callback() {
         const float measuredDelta = Orig();
         const auto mainBase = exl::util::modules::GetTargetStart();
-        const auto decision = xcde::qol::chooseTiming(mainBase, measuredDelta, g_config);
+        const auto decision = xcde::qol::chooseTiming(mainBase, measuredDelta, kConfig);
 
         xcde::qol::setLayerFrameRate(mainBase, decision.framesPerSecond, decision.deltaSeconds);
         return decision.deltaSeconds;
