@@ -10,6 +10,7 @@ This repository keeps source code and research notes only. Runtime binaries and 
 - `src/exlaunch/main.cpp` - exlaunch adapter that hooks the measured-delta function.
 - `tools/sync-exlaunch-project.ps1` - copies source into a local exlaunch checkout.
 - `tools/deploy-eden.ps1` - copies built `main.npdm` and `subsdk9` into an Eden load directory.
+- `tools/setup-devkitpro-msys2.ps1` - configures MSYS2 with devkitPro Switch packages.
 
 ## exlaunch Sync
 

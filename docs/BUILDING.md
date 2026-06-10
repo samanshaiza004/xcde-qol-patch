@@ -10,6 +10,8 @@ Expected future requirements:
 - A build process that outputs a runtime `subsdk` and compatible metadata files outside git.
 - A local emulator or hardware test setup with legally obtained game files.
 
+On Windows, `tools/setup-devkitpro-msys2.ps1` can configure an existing MSYS2 installation with devkitPro repositories and install the Switch development packages.
+
 Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folders, and local emulator load directories should not be committed.
 
 ## Current Local Status

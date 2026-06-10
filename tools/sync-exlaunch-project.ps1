@@ -30,6 +30,7 @@ if (Test-Path -LiteralPath $configMk) {
     $content = $content -replace "(?m)^LOAD_KIND\s*:=.*$", "LOAD_KIND := Module"
     $content = $content -replace "(?m)^PROGRAM_ID\s*:=.*$", "PROGRAM_ID := 0100FF500E34A000"
     $content = $content -replace "(?m)^NPDM_JSON\s*:=.*$", "NPDM_JSON := config.json"
+    $content = $content -replace "(?m)^CXX_FLAGS\s*:=.*$", "CXX_FLAGS := -Wno-error=non-c-typedef-for-linkage"
     Set-Content -LiteralPath $configMk -Value $content -NoNewline
 }
 
