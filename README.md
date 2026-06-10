@@ -18,6 +18,7 @@ See `docs/XCDE_DynamicFPS_Knowledge.md` for the current research base and offset
 docs/      Reverse-engineering notes
 include/   Shared headers for runtime patch code
 src/       Runtime patch source code, once implementation starts
+tools/     Local sync/deploy helper scripts
 patches/   Optional static validation patches
 ```
 

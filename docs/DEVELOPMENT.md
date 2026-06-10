@@ -1,0 +1,54 @@
+# Development Workflow
+
+This repository keeps source code and research notes only. Runtime binaries and emulator load folders stay outside git.
+
+## Current Source Layout
+
+- `include/xcde_qol/offsets.hpp` - build-specific offsets for XCDE v1.1.2.
+- `include/xcde_qol/runtime.hpp` - framework-neutral timing API.
+- `src/runtime.cpp` - framework-neutral timing implementation.
+- `src/exlaunch/main.cpp` - exlaunch adapter that hooks the measured-delta function.
+- `tools/sync-exlaunch-project.ps1` - copies source into a local exlaunch checkout.
+- `tools/deploy-eden.ps1` - copies built `main.npdm` and `subsdk9` into an Eden load directory.
+
+## exlaunch Sync
+
+The adapter expects an exlaunch checkout. Set `EXLAUNCH_ROOT` or pass it explicitly:
+
+```powershell
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch>
+```
+
+The sync script copies:
+
+- `include/xcde_qol/` to `<exlaunch>/source/program/xcde_qol/`
+- `src/runtime.cpp` to `<exlaunch>/source/program/xcde_qol/runtime.cpp`
+- `src/exlaunch/main.cpp` to `<exlaunch>/source/program/main.cpp`
+
+It also updates exlaunch `config.mk` and `config.json` for Title ID `0100FF500E34A000` when those files exist.
+
+## Build
+
+Build from the exlaunch checkout after syncing. A Switch code-injection toolchain is required.
+
+Expected output for Eden testing:
+
+```text
+main.npdm
+subsdk9
+```
+
+## Eden Deploy
+
+Set `EDEN_LOAD_ROOT` to the emulator's `user/load` directory or pass it explicitly:
+
+```powershell
+.\tools\deploy-eden.ps1 -ExefsSource <path-to-built-exefs> -EdenLoadRoot <path-to-user-load>
+```
+
+The deploy script writes:
+
+```text
+<user-load>/0100FF500E34A000/XCDE QoL Patch/exefs/main.npdm
+<user-load>/0100FF500E34A000/XCDE QoL Patch/exefs/subsdk9
+```

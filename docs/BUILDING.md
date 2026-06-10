@@ -16,6 +16,7 @@ Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folde
 
 - No toolchain is required to read or edit the current source files.
 - A Switch code-injection toolchain is still required before producing runtime binaries.
+- `make`, `DEVKITPRO`, `DEVKITARM`, and `aarch64-none-elf-gcc` must be available before the exlaunch build can run.
 - The source in `include/` and `src/` is framework-neutral logic intended to be called from a later exlaunch/Skyline adapter.
 
 ## Expected Future Output

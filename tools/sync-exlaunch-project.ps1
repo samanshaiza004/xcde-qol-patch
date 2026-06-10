@@ -1,0 +1,43 @@
+param(
+    [string]$ExlaunchRoot = $env:EXLAUNCH_ROOT
+)
+
+$ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($ExlaunchRoot)) {
+    throw "Set EXLAUNCH_ROOT or pass -ExlaunchRoot <path> to an exlaunch checkout."
+}
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$programDir = Join-Path $ExlaunchRoot "source\program"
+
+if (-not (Test-Path -LiteralPath $programDir)) {
+    throw "Invalid exlaunch checkout: missing source\program at $ExlaunchRoot"
+}
+
+$targetIncludeDir = Join-Path $programDir "xcde_qol"
+if (Test-Path -LiteralPath $targetIncludeDir) {
+    Remove-Item -LiteralPath $targetIncludeDir -Recurse -Force
+}
+
+Copy-Item -LiteralPath (Join-Path $repoRoot "include\xcde_qol") -Destination $targetIncludeDir -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "src\runtime.cpp") -Destination (Join-Path $targetIncludeDir "runtime.cpp") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "src\exlaunch\main.cpp") -Destination (Join-Path $programDir "main.cpp") -Force
+
+$configMk = Join-Path $ExlaunchRoot "config.mk"
+if (Test-Path -LiteralPath $configMk) {
+    $content = Get-Content -LiteralPath $configMk -Raw
+    $content = $content -replace "(?m)^LOAD_KIND\s*:=.*$", "LOAD_KIND := Module"
+    $content = $content -replace "(?m)^PROGRAM_ID\s*:=.*$", "PROGRAM_ID := 0100FF500E34A000"
+    $content = $content -replace "(?m)^NPDM_JSON\s*:=.*$", "NPDM_JSON := config.json"
+    Set-Content -LiteralPath $configMk -Value $content -NoNewline
+}
+
+$configJson = Join-Path $ExlaunchRoot "config.json"
+if (Test-Path -LiteralPath $configJson) {
+    $content = Get-Content -LiteralPath $configJson -Raw
+    $content = $content -replace '"title_id"\s*:\s*"0x[0-9a-fA-F]+"', '"title_id": "0x0100FF500E34A000"'
+    Set-Content -LiteralPath $configJson -Value $content -NoNewline
+}
+
+"Synced XCDE QoL sources into $programDir"
