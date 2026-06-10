@@ -1,0 +1,39 @@
+# XCDE QoL Patch
+
+Research repository for a Xenoblade Chronicles Definitive Edition v1.1.2 runtime patch.
+
+## Target
+
+- Game: Xenoblade Chronicles Definitive Edition
+- Title ID: `0100FF500E34A000`
+- Version: `1.1.2`
+- Build ID: `92C78BB3DCBBC3F7A3CAF601D7B85F7A36C20907`
+- Primary runtime target: Eden emulator with LayeredExeFS support
+
+See `docs/XCDE_DynamicFPS_Knowledge.md` for the current research base and offsets.
+
+## Repository Layout
+
+```text
+docs/      Reverse-engineering notes
+src/       Runtime patch source code, once implementation starts
+patches/   Optional static validation patches
+```
+
+## Legal / Content Policy
+
+- This repository must not contain game dumps, keys, title content, copyrighted assets, or generated game binaries.
+- Users are expected to provide their own legally obtained game files for local testing.
+- Research notes may document offsets, symbols, and patch behavior, but not redistribute Nintendo/Monolith Soft code or assets.
+- Generated mod packages should stay outside git. Source-only validation files, such as reviewed `.pchtxt` patches, may be committed under `patches/`.
+
+## Safety Rules
+
+- Do not commit game dumps, keys, NSP/NSZ/XCI/NCA files, or generated binaries.
+- Do not modify extracted game files in place.
+- Keep build outputs and local test packages out of git.
+- Keep runtime test packages reversible by installing/removing a separate Eden mod folder.
+
+## Development Status
+
+This repository is a clean seed for future implementation work. Source layout, build instructions, and license choice are intentionally minimal until the runtime patch framework is selected.

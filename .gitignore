@@ -1,0 +1,55 @@
+# Build outputs
+build/
+out/
+dist/
+release/
+package/
+packages/
+*.elf
+*.nso
+*.nro
+*.npdm
+*.o
+*.a
+*.map
+*.sym
+*.lst
+*.bin
+subsdk*
+
+# Generated patch/mod outputs
+*.ips
+atmosphere/
+contents/
+exefs/
+romfs/
+mods/
+
+# C/C++ build systems
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# Local game files and dumps
+main
+main.npdm
+*.nsp
+*.nsz
+*.xci
+*.nca
+*.tik
+*.cert
+prod.keys
+title.keys
+keys.txt
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.cache/
+.vscode/
+.idea/
+.vs/
