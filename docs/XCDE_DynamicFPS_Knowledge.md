@@ -145,6 +145,39 @@ The live setter to control an existing window is `MAIN+0x1B694E8`, not the adjac
 
 Writing only engine globals is not reliable once the window is live. Runtime control requires the live `NVNwindow*` plus `nvnWindowSetPresentInterval(window, interval)` through `MAIN+0x1B694E8`.
 
+Additional import metadata references:
+
+```text
+MAIN+0xC3B4D0: 0x1B694E0 ; nvnWindowGetPresentInterval slot
+MAIN+0xC3B4D8: 0x13F36B8
+
+MAIN+0xC3B4E8: 0x1B694E8 ; nvnWindowSetPresentInterval slot
+MAIN+0xC3B4F0: 0x13F36C0
+
+MAIN+0xE536E0: 0x1B694E8 ; raw metadata occurrence
+```
+
+Direct aligned `.text` references to `MAIN+0x1B694E8`, `MAIN+0x1B694E0`, and `MAIN+0x1B69480` were not found in the current scan. This suggests the live setter may be unused in normal code paths, called indirectly through SDK wrappers, or only relevant outside the analyzed main text.
+
+Graphics/display singleton candidate:
+
+- `MAIN+0x13DCC20`: stable graphics/display singleton cell used by wrapper functions around `MAIN+0x686EB0` and nearby code.
+- Static analysis did not confirm a safe `NVNwindow*` field inside this singleton.
+- Do not hardcode a guessed `NVNwindow*` offset from this object without runtime validation.
+
+Potential future NVN strategy:
+
+```cpp
+using NvnWindowSetPresentInterval = void (*)(void* window, int interval);
+using NvnWindowGetPresentInterval = int (*)(void* window);
+
+// Detour the imported setter function pointer if it is called at runtime.
+// Capture the first non-null NVNwindow* argument, then reapply the desired
+// interval from an existing frame/update hook when the desired interval changes.
+```
+
+Current practical strategy for 60 FPS / Dynamic 30-60 validation is a runtime hook on `ml::DevGraph::setVSync(int)` at `MAIN+0x683DF0` that forwards `Orig(1)`. This mirrors the useful effect of the old static 60 FPS patch without editing the main NSO.
+
 ## UpdateInfo Timing
 
 `fw::UpdateInfo` layout:
