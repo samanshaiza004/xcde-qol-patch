@@ -1,27 +1,26 @@
 # Building
 
-Build instructions are TBD until the runtime patch framework and toolchain are selected.
+This repository stores source code and research notes only. Generated LayeredExeFS packages and emulator load folders must stay outside git.
 
-The expected direction is an exlaunch-style LayeredExeFS package. exlaunch projects typically build a `subsdk` module and deploy it with `main.npdm` under an `exefs/` mod folder. User code normally lives under the program/source side of the exlaunch project, while the final deployable files stay out of git.
+## Requirements
 
-Expected future requirements:
-
-- A Switch homebrew/code-injection toolchain suitable for LayeredExeFS runtime patches.
-- A build process that outputs a runtime `subsdk` and compatible metadata files outside git.
+- A local exlaunch checkout.
+- MSYS2/devkitPro Switch toolchain with `make`, `DEVKITPRO`, `DEVKITARM`, and `aarch64-none-elf-gcc` available.
 - A local emulator or hardware test setup with legally obtained game files.
 
 On Windows, `tools/setup-devkitpro-msys2.ps1` can configure an existing MSYS2 installation with devkitPro repositories and install the Switch development packages.
 
-Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folders, and local emulator load directories should not be committed.
+## Build Flow
 
-## Current Local Status
+Sync this repository into a local exlaunch checkout:
 
-- No toolchain is required to read or edit the current source files.
-- A Switch code-injection toolchain is still required before producing runtime binaries.
-- `make`, `DEVKITPRO`, `DEVKITARM`, and `aarch64-none-elf-gcc` must be available before the exlaunch build can run.
-- The source in `include/` and `src/` is framework-neutral logic intended to be called from a later exlaunch/Skyline adapter.
+```powershell
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60 -VSyncPolicy Interval1
+```
 
-## Expected Future Output
+Then build from the exlaunch checkout using its normal `make` workflow.
+
+## Output
 
 ```text
 <mod-output>/exefs/main.npdm
@@ -29,3 +28,5 @@ Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folde
 ```
 
 Keep this output outside the repository or under an ignored build/package directory.
+
+Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folders, and local emulator load directories should not be committed.

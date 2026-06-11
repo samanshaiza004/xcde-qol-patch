@@ -20,9 +20,10 @@ The adapter expects an exlaunch checkout. Set `EXLAUNCH_ROOT` or pass it explici
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch>
 ```
 
-The sync script supports build-time timing modes:
+The sync script supports build-time timing modes. The current recommended mode is `Dynamic30_60` with engine VSync interval `1`:
 
 ```powershell
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60 -VSyncPolicy Interval1
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed60
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed50
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed120

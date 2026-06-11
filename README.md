@@ -15,16 +15,16 @@ See `docs/XCDE_DynamicFPS_Knowledge.md` for the current research base and offset
 ## Repository Layout
 
 ```text
-docs/      Reverse-engineering notes
+docs/      Reverse-engineering notes and current test status
 include/   Shared headers for runtime patch code
-src/       Runtime patch source code, once implementation starts
-tools/     Local sync/deploy helper scripts
+src/       Runtime patch source and exlaunch adapter
+tools/     Local toolchain, sync, and deploy helper scripts
 patches/   Optional static validation patches
 ```
 
 ## Runtime Target
 
-The intended runtime format is a LayeredExeFS code-injection package that provides `exefs/main.npdm` and a `subsdk` module. The current source code is framework-neutral core logic; an exlaunch/Skyline adapter can be added once the exact build framework is selected.
+The runtime format is a LayeredExeFS code-injection package that provides `exefs/main.npdm` and a `subsdk` module. The current adapter targets exlaunch and is synced into a local exlaunch checkout with `tools/sync-exlaunch-project.ps1`.
 
 ## Legal / Content Policy
 
@@ -45,3 +45,5 @@ The intended runtime format is a LayeredExeFS code-injection package that provid
 Current recommended build: Dynamic 30-60 with runtime engine VSync interval `1`.
 
 120 FPS experiments are not an active target: output remained capped at 60 FPS in Eden, and the game can already dip below 60 FPS in heavier scenes. Current work focuses on stabilizing 60 FPS, including DRS/auto-reduction performance tests.
+
+See `docs/TESTING.md` for the current recommended configuration and summarized experiment results.
