@@ -19,6 +19,17 @@ HOOK_DEFINE_TRAMPOLINE(GetMeasuredDeltaHook) {
     }
 };
 
+HOOK_DEFINE_TRAMPOLINE(SetVSyncHook) {
+    static void Callback(int requestedInterval) {
+        if constexpr (xcde::qol::config::kForceEngineVSyncOne) {
+            (void)requestedInterval;
+            Orig(1);
+        } else {
+            Orig(requestedInterval);
+        }
+    }
+};
+
 } // namespace
 
 extern "C" void exl_main(void* x0, void* x1) {
@@ -27,6 +38,7 @@ extern "C" void exl_main(void* x0, void* x1) {
 
     exl::hook::Initialize();
     GetMeasuredDeltaHook::InstallAtOffset(xcde::qol::offsets::applet::GetMeasuredDelta);
+    SetVSyncHook::InstallAtOffset(xcde::qol::offsets::dev_graph::SetVSync);
 }
 
 extern "C" NORETURN void exl_exception_entry() {

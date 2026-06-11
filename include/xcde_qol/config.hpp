@@ -38,6 +38,12 @@ constexpr bool kForce30DuringMovies = false;
 constexpr bool kForce30DuringMovies = true;
 #endif
 
+#if defined(XCDE_QOL_DISABLE_VSYNC_POLICY)
+constexpr bool kForceEngineVSyncOne = false;
+#else
+constexpr bool kForceEngineVSyncOne = true;
+#endif
+
 constexpr RuntimeConfig kRuntimeConfig{
     kMode,
     kMinFps,

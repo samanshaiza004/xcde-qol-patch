@@ -43,3 +43,16 @@ Conclusion:
 
 - Dynamic 30-60 timing is viable with the measured-delta hook and per-frame layer timing update.
 - The next useful validation target is either fixed 120 FPS or runtime present-interval control so the patch can stop relying on the existing static 60 FPS patch.
+
+## Dynamic 30-60 Runtime VSync Policy Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-60 No Static 60FPS Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- VSync policy: force engine VSync requests through interval `1` at runtime.
+- Static 60 FPS patch: should be disabled for this test.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation with the external static `60 FPS` patch disabled.

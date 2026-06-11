@@ -28,6 +28,8 @@ The sync script supports build-time timing modes:
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60
 ```
 
+The exlaunch adapter also installs a `ml::DevGraph::setVSync` policy hook by default. This forces engine VSync requests through interval `1`, which is intended to replace the external static 60 FPS `.pchtxt` dependency for 60 FPS and Dynamic 30-60 test builds.
+
 The sync script copies:
 
 - `include/xcde_qol/` to `<exlaunch>/source/program/xcde_qol/`
