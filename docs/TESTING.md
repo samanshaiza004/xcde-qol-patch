@@ -35,4 +35,11 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
-- Awaiting gameplay validation.
+- Game boots successfully.
+- Gameplay, UI, and cutscenes behave normally in the initial manual pass.
+- No crashes observed during the initial test pass.
+
+Conclusion:
+
+- Dynamic 30-60 timing is viable with the measured-delta hook and per-frame layer timing update.
+- The next useful validation target is either fixed 120 FPS or runtime present-interval control so the patch can stop relying on the existing static 60 FPS patch.
