@@ -183,4 +183,26 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
-- Awaiting validation in heavier scenes where the stable build can dip below 60 FPS.
+- Validated in heavier scenes where the stable build can dip below 60 FPS.
+
+Observed result:
+
+- No visible blur was observed, so the forced DRS path did not obviously reduce image quality.
+- Drops below 60 FPS still occurred.
+- Drops subjectively felt worse in the same moments.
+
+Conclusion:
+
+- The forced DRS/auto-reduction policy is not beneficial for the current bottleneck.
+- The drops are more likely related to Eden shader/pipeline compilation stutter than raw render resolution.
+- Recommended mod remains `XCDE QoL Patch - Dynamic 30-60 Stable`.
+
+## Eden Async Shader Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-60 Stable`
+- Emulator-side change: enable asynchronous shaders for XCDE only.
+- Static 60 FPS patch: should be disabled.
+
+Status:
+
+- Awaiting manual validation in shader-heavy areas or first-visit scenes.
