@@ -39,9 +39,17 @@ constexpr bool kForce30DuringMovies = true;
 #endif
 
 #if defined(XCDE_QOL_DISABLE_VSYNC_POLICY)
-constexpr bool kForceEngineVSyncOne = false;
+constexpr bool kForceEngineVSync = false;
+constexpr int kEngineVSyncInterval = 1;
+#elif defined(XCDE_QOL_VSYNC_INTERVAL_0)
+constexpr bool kForceEngineVSync = true;
+constexpr int kEngineVSyncInterval = 0;
+#elif defined(XCDE_QOL_VSYNC_INTERVAL_2)
+constexpr bool kForceEngineVSync = true;
+constexpr int kEngineVSyncInterval = 2;
 #else
-constexpr bool kForceEngineVSyncOne = true;
+constexpr bool kForceEngineVSync = true;
+constexpr int kEngineVSyncInterval = 1;
 #endif
 
 constexpr RuntimeConfig kRuntimeConfig{

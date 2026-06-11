@@ -21,9 +21,9 @@ HOOK_DEFINE_TRAMPOLINE(GetMeasuredDeltaHook) {
 
 HOOK_DEFINE_TRAMPOLINE(SetVSyncHook) {
     static void Callback(int requestedInterval) {
-        if constexpr (xcde::qol::config::kForceEngineVSyncOne) {
+        if constexpr (xcde::qol::config::kForceEngineVSync) {
             (void)requestedInterval;
-            Orig(1);
+            Orig(xcde::qol::config::kEngineVSyncInterval);
         } else {
             Orig(requestedInterval);
         }

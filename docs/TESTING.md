@@ -78,3 +78,27 @@ Status:
 - Built successfully.
 - Deployed for manual Eden testing.
 - Awaiting validation with the external static `60 FPS` patch disabled.
+
+Observed result:
+
+- Emulator output remained capped at 60 FPS.
+- Game logic ran slowly with fixed `1/120` delta because the game was still effectively updating/presenting at 60 Hz.
+
+Conclusion:
+
+- Fixed `1/120` is not usable while output is capped at 60 FPS.
+- Next 120-oriented test should use Dynamic 30-120 plus interval `0`/unlocked policy so 60 FPS output remains correctly paced and higher output can be tested when available.
+
+## Dynamic 30-120 Unlocked Policy Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-120 Unlocked Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: measured delta clamped to the 30-120 FPS range.
+- VSync policy: force engine VSync requests through interval `0`.
+- Static 60 FPS patch: should be disabled for this test.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
