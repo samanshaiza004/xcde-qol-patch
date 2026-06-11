@@ -102,3 +102,27 @@ Status:
 - Built successfully.
 - Deployed for manual Eden testing.
 - Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
+
+Observed result:
+
+- Game output locked to 30 FPS.
+
+Conclusion:
+
+- Engine VSync interval `0` is not a useful unlocked mode for XCDE in this path.
+- Interval `0` appears to resolve to the game's 30/default pacing instead of allowing >60 output.
+- Future >60 work needs a lower-level present-interval path than `ml::DevGraph::setVSync(0)`.
+
+## Dynamic 30-120 Interval 1 Control Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-120 Interval1 Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: measured delta clamped to the 30-120 FPS range.
+- VSync policy: force engine VSync requests through interval `1`.
+- Static 60 FPS patch: should be disabled for this test.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
