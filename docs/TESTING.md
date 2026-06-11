@@ -220,4 +220,14 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
-- Awaiting validation with only this QoL test mod enabled.
+- Validated with only this QoL test mod enabled and Eden speed limit at about `83%`.
+
+Observed result:
+
+- Fixed `1/50` timing with about 50 FPS output works normally.
+
+Conclusion:
+
+- Constant 50 FPS does not reproduce the character jitter by itself.
+- The jitter seen during drops below 60 FPS is more likely caused by uneven frametime spikes/stalls than by the game being unable to run at a non-60 timestep.
+- Continue using `Dynamic 30-60 Stable` as the recommended mod and investigate emulator-side shader/pipeline stutter.
