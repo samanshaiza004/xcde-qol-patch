@@ -1,6 +1,6 @@
 # XCDE QoL Patch
 
-Research repository for a Xenoblade Chronicles Definitive Edition v1.1.2 runtime patch.
+Runtime patch research and implementation for Xenoblade Chronicles Definitive Edition v1.1.2.
 
 ## Target
 
@@ -42,4 +42,6 @@ The intended runtime format is a LayeredExeFS code-injection package that provid
 
 ## Development Status
 
-This repository is a clean seed for implementation work. Build instructions and license choice are intentionally minimal until the runtime patch framework is selected.
+Current recommended build: Dynamic 30-60 with runtime engine VSync interval `1`.
+
+120 FPS experiments are not an active target: output remained capped at 60 FPS in Eden, and the game can already dip below 60 FPS in heavier scenes. Current work focuses on stabilizing 60 FPS, including DRS/auto-reduction performance tests.

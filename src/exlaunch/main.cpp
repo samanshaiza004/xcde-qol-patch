@@ -112,6 +112,49 @@ HOOK_DEFINE_TRAMPOLINE(SetVSyncHook) {
     }
 };
 
+HOOK_DEFINE_TRAMPOLINE(SetVariableResolutionHook) {
+    static void Callback(bool enabled) {
+        if constexpr (xcde::qol::config::kForceAutoReduction) {
+            (void)enabled;
+            Orig(true);
+        } else {
+            Orig(enabled);
+        }
+    }
+};
+
+HOOK_DEFINE_TRAMPOLINE(IsVariableResolutionHook) {
+    static bool Callback() {
+        if constexpr (xcde::qol::config::kForceAutoReduction) {
+            return true;
+        } else {
+            return Orig();
+        }
+    }
+};
+
+HOOK_DEFINE_TRAMPOLINE(SetAutoReductionHook) {
+    static void Callback(void* drMan, bool enabled) {
+        if constexpr (xcde::qol::config::kForceAutoReduction) {
+            (void)enabled;
+            Orig(drMan, true);
+        } else {
+            Orig(drMan, enabled);
+        }
+    }
+};
+
+HOOK_DEFINE_TRAMPOLINE(IsAutoReductionHook) {
+    static bool Callback(void* drMan) {
+        if constexpr (xcde::qol::config::kForceAutoReduction) {
+            (void)drMan;
+            return true;
+        } else {
+            return Orig(drMan);
+        }
+    }
+};
+
 HOOK_DEFINE_TRAMPOLINE(NvnResolverHook) {
     static void Callback(void* getProc, void* device) {
         Orig(getProc, device);
@@ -128,6 +171,12 @@ extern "C" void exl_main(void* x0, void* x1) {
     exl::hook::Initialize();
     GetMeasuredDeltaHook::InstallAtOffset(xcde::qol::offsets::applet::GetMeasuredDelta);
     SetVSyncHook::InstallAtOffset(xcde::qol::offsets::dev_graph::SetVSync);
+    if constexpr (xcde::qol::config::kForceAutoReduction) {
+        SetVariableResolutionHook::InstallAtOffset(xcde::qol::offsets::drs::SetVariableResolution);
+        IsVariableResolutionHook::InstallAtOffset(xcde::qol::offsets::drs::IsVariableResolution);
+        SetAutoReductionHook::InstallAtOffset(xcde::qol::offsets::drs::SetAutoReduction);
+        IsAutoReductionHook::InstallAtOffset(xcde::qol::offsets::drs::IsAutoReduction);
+    }
     if constexpr (xcde::qol::config::kForceNvnPresentInterval) {
         NvnResolverHook::InstallAtOffset(xcde::qol::offsets::nvn::Resolver);
     }

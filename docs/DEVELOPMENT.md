@@ -26,6 +26,7 @@ The sync script supports build-time timing modes:
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed60
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Fixed120
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60
+.\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_60 -VSyncPolicy Interval1 -DrsPolicy AutoReduction
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_120 -VSyncPolicy Interval0
 .\tools\sync-exlaunch-project.ps1 -ExlaunchRoot <path-to-exlaunch> -Mode Dynamic30_120 -VSyncPolicy Interval1 -NvnPresentPolicy Interval0
 ```
@@ -33,6 +34,8 @@ The sync script supports build-time timing modes:
 The exlaunch adapter also installs a `ml::DevGraph::setVSync` policy hook by default. This forces engine VSync requests through interval `1`, which is intended to replace the external static 60 FPS `.pchtxt` dependency for 60 FPS and Dynamic 30-60 test builds.
 
 Engine `-VSyncPolicy Interval0` is not a reliable unlocked mode for XCDE; testing showed it can resolve to 30/default pacing. For lower-level present interval experiments, keep engine VSync at interval `1` and use `-NvnPresentPolicy Interval0`. This patches resolved NVN pfnc slots after the NVN resolver, captures `NVNwindow*`, and reapplies `nvnWindowSetPresentInterval(window, 0)`.
+
+For 60 FPS stabilization experiments, use `-DrsPolicy AutoReduction`. This keeps Dynamic 30-60 timing and requests variable-resolution/auto-reduction behavior so heavy scenes can trade resolution for frame rate.
 
 The sync script copies:
 

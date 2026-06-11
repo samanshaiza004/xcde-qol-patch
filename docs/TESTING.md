@@ -168,3 +168,19 @@ Status:
 - Built successfully.
 - Deployed for manual Eden testing.
 - Recommended active test/use candidate.
+
+## Dynamic 30-60 Performance Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-60 Performance Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: measured delta clamped to the 30-60 FPS range.
+- VSync policy: force engine VSync requests through interval `1`.
+- DRS policy: force variable-resolution / auto-reduction paths on.
+- NVN present policy: disabled.
+- Static 60 FPS patch: should be disabled.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation in heavier scenes where the stable build can dip below 60 FPS.

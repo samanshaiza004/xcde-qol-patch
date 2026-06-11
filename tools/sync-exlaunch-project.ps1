@@ -5,7 +5,9 @@ param(
     [ValidateSet("Interval1", "Interval0", "Interval2", "Disabled")]
     [string]$VSyncPolicy = "Interval1",
     [ValidateSet("Disabled", "Interval0", "Interval1", "Interval2")]
-    [string]$NvnPresentPolicy = "Disabled"
+    [string]$NvnPresentPolicy = "Disabled",
+    [ValidateSet("Disabled", "AutoReduction")]
+    [string]$DrsPolicy = "Disabled"
 )
 
 $ErrorActionPreference = "Stop"
@@ -54,11 +56,16 @@ if (Test-Path -LiteralPath $configMk) {
         default { "" }
     }
 
+    $drsFlag = switch ($DrsPolicy) {
+        "AutoReduction" { "-DXCDE_QOL_FORCE_AUTO_REDUCTION" }
+        default { "" }
+    }
+
     $content = Get-Content -LiteralPath $configMk -Raw
     $content = $content -replace "(?m)^LOAD_KIND\s*:=.*$", "LOAD_KIND := Module"
     $content = $content -replace "(?m)^PROGRAM_ID\s*:=.*$", "PROGRAM_ID := 0100FF500E34A000"
     $content = $content -replace "(?m)^NPDM_JSON\s*:=.*$", "NPDM_JSON := config.json"
-    $content = $content -replace "(?m)^CXX_FLAGS\s*:=.*$", "CXX_FLAGS := -Wno-error=non-c-typedef-for-linkage $modeFlag $vsyncFlag $nvnFlag"
+    $content = $content -replace "(?m)^CXX_FLAGS\s*:=.*$", "CXX_FLAGS := -Wno-error=non-c-typedef-for-linkage $modeFlag $vsyncFlag $nvnFlag $drsFlag"
     Set-Content -LiteralPath $configMk -Value $content -NoNewline
 }
 
@@ -69,4 +76,4 @@ if (Test-Path -LiteralPath $configJson) {
     Set-Content -LiteralPath $configJson -Value $content -NoNewline
 }
 
-"Synced XCDE QoL sources into $programDir with mode $Mode, VSync policy $VSyncPolicy, and NVN present policy $NvnPresentPolicy"
+"Synced XCDE QoL sources into $programDir with mode $Mode, VSync policy $VSyncPolicy, NVN present policy $NvnPresentPolicy, and DRS policy $DrsPolicy"

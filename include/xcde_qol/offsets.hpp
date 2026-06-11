@@ -54,6 +54,13 @@ constexpr std::uintptr_t SingletonCell = 0x013EFBA8;
 constexpr std::uintptr_t ObjectInterval = 0x314;
 } // namespace dev_graph
 
+namespace drs {
+constexpr std::uintptr_t SetVariableResolution = 0x000596E0;
+constexpr std::uintptr_t IsVariableResolution = 0x00059720;
+constexpr std::uintptr_t SetAutoReduction = 0x00761350;
+constexpr std::uintptr_t IsAutoReduction = 0x00761360;
+} // namespace drs
+
 namespace nvn {
 constexpr std::uintptr_t Resolver = 0x00B2B520;
 constexpr std::uintptr_t QueuePresentTexture = 0x01B69450;

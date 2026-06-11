@@ -66,6 +66,12 @@ constexpr int kNvnPresentInterval = 2;
 constexpr int kNvnPresentInterval = 0;
 #endif
 
+#if defined(XCDE_QOL_FORCE_AUTO_REDUCTION)
+constexpr bool kForceAutoReduction = true;
+#else
+constexpr bool kForceAutoReduction = false;
+#endif
+
 constexpr RuntimeConfig kRuntimeConfig{
     kMode,
     kMinFps,
