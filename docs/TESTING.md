@@ -55,4 +55,26 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
+- Validated with the external static `60 FPS` patch disabled.
+- Game boots successfully.
+- Gameplay, UI, and cutscenes behave normally in the initial manual pass.
+- No crashes observed during the initial test pass.
+
+Conclusion:
+
+- Runtime `ml::DevGraph::setVSync(1)` policy can replace the external static `60 FPS` patch for Dynamic 30-60 testing.
+- The patch no longer needs the old pchtxt for the validated 30-60 path.
+
+## Fixed 120 Timing Test
+
+- Build: `XCDE QoL Patch - Fixed 120 Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: fixed `1/120` delta.
+- VSync policy: force engine VSync requests through interval `1`.
+- Static 60 FPS patch: should be disabled for this test.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
 - Awaiting validation with the external static `60 FPS` patch disabled.
