@@ -116,6 +116,8 @@ TimingDecision chooseTiming(std::uintptr_t mainBase, float measuredDelta, const 
 
     if (decision.force30 || config.mode == FpsMode::Fixed30) {
         decision.deltaSeconds = kDelta30;
+    } else if (config.mode == FpsMode::Fixed50) {
+        decision.deltaSeconds = kDelta50;
     } else if (config.mode == FpsMode::Fixed60) {
         decision.deltaSeconds = kDelta60;
     } else if (config.mode == FpsMode::Fixed120) {

@@ -206,3 +206,18 @@ Conclusion:
 Status:
 
 - Awaiting manual validation in shader-heavy areas or first-visit scenes.
+
+## Fixed 50 Pacing Test
+
+- Build: `XCDE QoL Patch - Fixed 50 Pacing Test`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: fixed `1/50` delta.
+- VSync policy: force engine VSync requests through interval `1`.
+- Emulator-side change: XCDE per-game speed limit should be set to about `83%` so output is near 50 FPS.
+- Static 60 FPS patch: should be disabled.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation with only this QoL test mod enabled.

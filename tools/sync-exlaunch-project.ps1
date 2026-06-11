@@ -1,6 +1,6 @@
 param(
     [string]$ExlaunchRoot = $env:EXLAUNCH_ROOT,
-    [ValidateSet("Fixed60", "Fixed30", "Fixed120", "Dynamic30_60", "Dynamic30_120")]
+    [ValidateSet("Fixed60", "Fixed50", "Fixed30", "Fixed120", "Dynamic30_60", "Dynamic30_120")]
     [string]$Mode = "Fixed60",
     [ValidateSet("Interval1", "Interval0", "Interval2", "Disabled")]
     [string]$VSyncPolicy = "Interval1",
@@ -36,6 +36,7 @@ $configMk = Join-Path $ExlaunchRoot "config.mk"
 if (Test-Path -LiteralPath $configMk) {
     $modeFlag = switch ($Mode) {
         "Fixed30" { "-DXCDE_QOL_MODE_FIXED_30" }
+        "Fixed50" { "-DXCDE_QOL_MODE_FIXED_50" }
         "Fixed120" { "-DXCDE_QOL_MODE_FIXED_120" }
         "Dynamic30_60" { "-DXCDE_QOL_MODE_DYNAMIC_30_60" }
         "Dynamic30_120" { "-DXCDE_QOL_MODE_DYNAMIC_30_120" }

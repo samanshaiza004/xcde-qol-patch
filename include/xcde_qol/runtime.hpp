@@ -5,14 +5,17 @@
 namespace xcde::qol {
 
 constexpr float kFps30 = 30.0f;
+constexpr float kFps50 = 50.0f;
 constexpr float kFps60 = 60.0f;
 constexpr float kFps120 = 120.0f;
 constexpr float kDelta30 = 1.0f / kFps30;
+constexpr float kDelta50 = 1.0f / kFps50;
 constexpr float kDelta60 = 1.0f / kFps60;
 constexpr float kDelta120 = 1.0f / kFps120;
 
 enum class FpsMode : std::uint8_t {
     Fixed30,
+    Fixed50,
     Fixed60,
     Fixed120,
     Dynamic,

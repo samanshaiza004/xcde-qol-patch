@@ -6,6 +6,7 @@ namespace xcde::qol::config {
 
 // Build-time mode selector used by the exlaunch adapter. Override with one of:
 // -DXCDE_QOL_MODE_FIXED_30
+// -DXCDE_QOL_MODE_FIXED_50
 // -DXCDE_QOL_MODE_FIXED_60
 // -DXCDE_QOL_MODE_FIXED_120
 // -DXCDE_QOL_MODE_DYNAMIC_30_60
@@ -14,6 +15,10 @@ namespace xcde::qol::config {
 constexpr FpsMode kMode = FpsMode::Fixed30;
 constexpr float kMinFps = kFps30;
 constexpr float kMaxFps = kFps30;
+#elif defined(XCDE_QOL_MODE_FIXED_50)
+constexpr FpsMode kMode = FpsMode::Fixed50;
+constexpr float kMinFps = kFps50;
+constexpr float kMaxFps = kFps50;
 #elif defined(XCDE_QOL_MODE_FIXED_120)
 constexpr FpsMode kMode = FpsMode::Fixed120;
 constexpr float kMinFps = kFps30;
