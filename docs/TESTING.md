@@ -87,7 +87,7 @@ Observed result:
 Conclusion:
 
 - Fixed `1/120` is not usable while output is capped at 60 FPS.
-- Next 120-oriented test should use Dynamic 30-120 plus interval `0`/unlocked policy so 60 FPS output remains correctly paced and higher output can be tested when available.
+- A Dynamic 30-120 control build should be used to keep timing correct at 60 FPS while present/output work continues separately.
 
 ## Dynamic 30-120 Unlocked Policy Test
 
@@ -119,6 +119,21 @@ Conclusion:
 - Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
 - Timing mode: measured delta clamped to the 30-120 FPS range.
 - VSync policy: force engine VSync requests through interval `1`.
+- Static 60 FPS patch: should be disabled for this test.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
+
+## Dynamic 30-120 NVN Present Interval 0 Test
+
+- Build: `XCDE QoL Patch - Dynamic 30-120 NVN Present0 Test`
+- Runtime approach: measured-delta trampoline, `ml::DevGraph::setVSync` interval `1`, NVN resolver hook, NVN pfnc slot hooks.
+- Timing mode: measured delta clamped to the 30-120 FPS range.
+- Engine VSync policy: force engine VSync requests through interval `1`.
+- NVN present policy: capture `NVNwindow*` and call `nvnWindowSetPresentInterval(window, 0)` through corrected slot `MAIN+0x1B694F0`.
 - Static 60 FPS patch: should be disabled for this test.
 
 Status:

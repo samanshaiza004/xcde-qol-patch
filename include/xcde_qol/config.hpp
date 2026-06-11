@@ -52,6 +52,20 @@ constexpr bool kForceEngineVSync = true;
 constexpr int kEngineVSyncInterval = 1;
 #endif
 
+#if defined(XCDE_QOL_ENABLE_NVN_PRESENT_POLICY)
+constexpr bool kForceNvnPresentInterval = true;
+#else
+constexpr bool kForceNvnPresentInterval = false;
+#endif
+
+#if defined(XCDE_QOL_NVN_PRESENT_INTERVAL_1)
+constexpr int kNvnPresentInterval = 1;
+#elif defined(XCDE_QOL_NVN_PRESENT_INTERVAL_2)
+constexpr int kNvnPresentInterval = 2;
+#else
+constexpr int kNvnPresentInterval = 0;
+#endif
+
 constexpr RuntimeConfig kRuntimeConfig{
     kMode,
     kMinFps,

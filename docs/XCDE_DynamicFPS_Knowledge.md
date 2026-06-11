@@ -137,27 +137,45 @@ Timing math examples that convert `0` to `2.0`:
 
 NVN functions are resolved dynamically. Important pointer storage:
 
+- `MAIN+0x1B69450`: `nvnQueuePresentTexture`.
 - `MAIN+0x1B69480`: `nvnWindowBuilderSetPresentInterval`.
-- `MAIN+0x1B694E8`: `nvnWindowSetPresentInterval`.
-- `MAIN+0x1B694E0`: `nvnWindowGetPresentInterval`.
+- `MAIN+0x1B694C0`: `nvnWindowInitialize`.
+- `MAIN+0x1B694D8`: `nvnWindowAcquireTexture`.
+- `MAIN+0x1B694E0`: `nvnWindowGetNativeWindow`.
+- `MAIN+0x1B694E8`: `nvnWindowGetPresentInterval`.
+- `MAIN+0x1B694F0`: `nvnWindowSetPresentInterval`.
 
-The live setter to control an existing window is `MAIN+0x1B694E8`, not the adjacent pointers previously suspected.
+The live setter to control an existing window is `MAIN+0x1B694F0`. Earlier notes that identified `MAIN+0x1B694E8` as the setter were incorrect; `MAIN+0x1B694E8` is the getter.
 
-Writing only engine globals is not reliable once the window is live. Runtime control requires the live `NVNwindow*` plus `nvnWindowSetPresentInterval(window, interval)` through `MAIN+0x1B694E8`.
+Writing only engine globals is not reliable once the window is live. Runtime control requires the live `NVNwindow*` plus `nvnWindowSetPresentInterval(window, interval)` through `MAIN+0x1B694F0`.
 
 Additional import metadata references:
 
 ```text
-MAIN+0xC3B4D0: 0x1B694E0 ; nvnWindowGetPresentInterval slot
-MAIN+0xC3B4D8: 0x13F36B8
-
-MAIN+0xC3B4E8: 0x1B694E8 ; nvnWindowSetPresentInterval slot
-MAIN+0xC3B4F0: 0x13F36C0
-
-MAIN+0xE536E0: 0x1B694E8 ; raw metadata occurrence
+MAIN+0xC3B4C0: r_off=0x13F36B0, addend=0x1B694E0 ; nvnWindowGetNativeWindow pointer-table cell
+MAIN+0xC3B4D8: r_off=0x13F36B8, addend=0x1B694E8 ; nvnWindowGetPresentInterval pointer-table cell
+MAIN+0xC3B4F0: r_off=0x13F36C0, addend=0x1B694F0 ; nvnWindowSetPresentInterval pointer-table cell
 ```
 
-Direct aligned `.text` references to `MAIN+0x1B694E8`, `MAIN+0x1B694E0`, and `MAIN+0x1B69480` were not found in the current scan. This suggests the live setter may be unused in normal code paths, called indirectly through SDK wrappers, or only relevant outside the analyzed main text.
+The NVN resolver is at `MAIN+0xB2B520`. It calls a get-proc function, then stores returned function pointers into the `pfnc_` slots. Setter resolution:
+
+```asm
+MAIN+0xB2BDF0: adrp x1, #0x1189000
+MAIN+0xB2BDF4: add  x1, x1, #0xcc5    ; "nvnWindowSetPresentInterval"
+MAIN+0xB2BDF8: mov  x0, x20
+MAIN+0xB2BDFC: blr  x19                ; get proc
+MAIN+0xB2BE00: adrp x8, #0x13f3000
+MAIN+0xB2BE04: ldr  x8, [x8, #0x6c0]  ; -> MAIN+0x13F36C0 -> &pfnc setter
+MAIN+0xB2BE08: str  x0, [x8]          ; *(MAIN+0x1B694F0) = resolved setter
+```
+
+Direct non-resolver game calls to `nvnWindowSetPresentInterval` and `nvnWindowBuilderSetPresentInterval` were not found in the current scan. Hooking the setter slot alone will not capture normal game calls because the game does not appear to call it after resolution.
+
+Concrete `NVNwindow*` capture points:
+
+- `MAIN+0x1B694C0` (`nvnWindowInitialize`): `x0 = NVNwindow*`.
+- `MAIN+0x1B69450` (`nvnQueuePresentTexture`): `x1 = NVNwindow*`.
+- `MAIN+0x1B694D8` (`nvnWindowAcquireTexture`): `x0 = NVNwindow*`.
 
 Graphics/display singleton candidate:
 
@@ -171,9 +189,9 @@ Potential future NVN strategy:
 using NvnWindowSetPresentInterval = void (*)(void* window, int interval);
 using NvnWindowGetPresentInterval = int (*)(void* window);
 
-// Detour the imported setter function pointer if it is called at runtime.
-// Capture the first non-null NVNwindow* argument, then reapply the desired
-// interval from an existing frame/update hook when the desired interval changes.
+// Hook MAIN+0xB2B520, call the original resolver, then patch pfnc slots.
+// Capture NVNwindow* through initialize/acquire/present slots, then reapply
+// the desired interval through *(main + 0x1B694F0).
 ```
 
 Current practical strategy for 60 FPS / Dynamic 30-60 validation is a runtime hook on `ml::DevGraph::setVSync(int)` at `MAIN+0x683DF0` that forwards `Orig(1)`. This mirrors the useful effect of the old static 60 FPS patch without editing the main NSO.

@@ -55,9 +55,14 @@ constexpr std::uintptr_t ObjectInterval = 0x314;
 } // namespace dev_graph
 
 namespace nvn {
+constexpr std::uintptr_t Resolver = 0x00B2B520;
+constexpr std::uintptr_t QueuePresentTexture = 0x01B69450;
 constexpr std::uintptr_t WindowBuilderSetPresentInterval = 0x01B69480;
-constexpr std::uintptr_t WindowGetPresentInterval = 0x01B694E0;
-constexpr std::uintptr_t WindowSetPresentInterval = 0x01B694E8;
+constexpr std::uintptr_t WindowInitialize = 0x01B694C0;
+constexpr std::uintptr_t WindowAcquireTexture = 0x01B694D8;
+constexpr std::uintptr_t WindowGetNativeWindow = 0x01B694E0;
+constexpr std::uintptr_t WindowGetPresentInterval = 0x01B694E8;
+constexpr std::uintptr_t WindowSetPresentInterval = 0x01B694F0;
 } // namespace nvn
 
 } // namespace xcde::qol::offsets
