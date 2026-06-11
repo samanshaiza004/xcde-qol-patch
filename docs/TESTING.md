@@ -101,7 +101,7 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
-- Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
+- Validated with the external static `60 FPS` patch and previous QoL test mods disabled.
 
 Observed result:
 
@@ -140,4 +140,31 @@ Status:
 
 - Built successfully.
 - Deployed for manual Eden testing.
-- Awaiting validation with the external static `60 FPS` patch and previous QoL test mods disabled.
+- Validated with the external static `60 FPS` patch and previous QoL test mods disabled.
+
+Observed result:
+
+- Game ran normally and did not crash.
+- Output still did not exceed 60 FPS.
+- The game can dip below 60 FPS in heavier scenes, with observed drops around 45 FPS.
+
+Conclusion:
+
+- The corrected NVN present-interval hook is stable enough for this basic test, but it does not unlock output above 60 FPS in Eden.
+- Pursuing 120 FPS is not worthwhile for the current target because the game/emulator is still capped at 60 and the title can already dip below 60.
+- Recommended path is Dynamic 30-60 with engine VSync interval `1`, no NVN present experiment.
+
+## Dynamic 30-60 Stable Candidate
+
+- Build: `XCDE QoL Patch - Dynamic 30-60 Stable`
+- Runtime approach: measured-delta trampoline plus `ml::DevGraph::setVSync` trampoline.
+- Timing mode: measured delta clamped to the 30-60 FPS range.
+- VSync policy: force engine VSync requests through interval `1`.
+- NVN present policy: disabled.
+- Static 60 FPS patch: should be disabled.
+
+Status:
+
+- Built successfully.
+- Deployed for manual Eden testing.
+- Recommended active test/use candidate.
