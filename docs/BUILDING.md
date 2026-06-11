@@ -30,3 +30,13 @@ Then build from the exlaunch checkout using its normal `make` workflow.
 Keep this output outside the repository or under an ignored build/package directory.
 
 Generated files such as `subsdk*`, `*.nso`, `*.nro`, `*.npdm`, mod package folders, and local emulator load directories should not be committed.
+
+## Release Packaging
+
+After building, package the deployable ExeFS directory for GitHub Releases:
+
+```powershell
+.\tools\package-release.ps1 -ExefsSource <path-to-built-exefs> -Version v0.1.0
+```
+
+The generated zip is written under the ignored `release/` directory and should be uploaded as a GitHub Release asset, not committed.
