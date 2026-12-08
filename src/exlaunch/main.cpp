@@ -24,6 +24,47 @@ T* ptrAt(std::uintptr_t mainBase, std::uintptr_t offset) {
     return reinterpret_cast<T*>(mainBase + offset);
 }
 
+constexpr std::uint32_t kGetMeasuredDeltaPrologue[4] = {
+    0xB0006848u, 0xF941F108u, 0xF9400108u, 0xB4000068u};
+constexpr std::uint32_t kSetVSyncPrologue[4] = {
+    0x90006B68u, 0xF9466908u, 0x90006B69u, 0xF9468129u};
+constexpr std::uint32_t kSetVariableResolutionPrologue[4] = {
+    0xD10103FFu, 0xF90013F3u, 0xA9037BFDu, 0x9100C3FDu};
+constexpr std::uint32_t kIsVariableResolutionPrologue[4] = {
+    0xD100C3FFu, 0xA9027BFDu, 0x910083FDu, 0x910023E0u};
+constexpr std::uint32_t kSetAutoReductionPrologue[4] = {
+    0xF944C809u, 0x12000028u, 0x39000128u, 0xD65F03C0u};
+constexpr std::uint32_t kIsAutoReductionPrologue[4] = {
+    0xF944C808u, 0x39400100u, 0xD65F03C0u, 0x00000000u};
+constexpr std::uint32_t kNvnResolverPrologue[4] = {
+    0xA9BE4FF4u, 0xA9017BFDu, 0x910043FDu, 0xAA0103F3u};
+
+bool MatchesPrologue(std::uintptr_t mainBase, std::uintptr_t offset,
+                     const std::uint32_t (&expected)[4]) {
+    const auto* const actual =
+        reinterpret_cast<const volatile std::uint32_t*>(mainBase + offset);
+    for (unsigned i = 0; i < 4; i++) {
+        if (actual[i] != expected[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+template <typename Hook>
+void InstallGuarded(const char* name, std::uintptr_t mainBase,
+                    std::uintptr_t offset, const std::uint32_t (&expected)[4]) {
+    if (!MatchesPrologue(mainBase, offset, expected)) {
+        Logging.Log(EXL_LOG_PREFIX
+                    "Refusing %s hook: target prologue mismatch at MAIN+0x%lx",
+                    name, static_cast<unsigned long>(offset));
+        return;
+    }
+    Hook::InstallAtOffset(offset);
+    Logging.Log(EXL_LOG_PREFIX "Installed %s hook at MAIN+0x%lx", name,
+                static_cast<unsigned long>(offset));
+}
+
 void applyNvnPresentInterval(void* window) {
     if constexpr (xcde::qol::config::kForceNvnPresentInterval) {
         if (window != nullptr && gOrigWindowSetPresentInterval != nullptr) {
@@ -169,16 +210,50 @@ extern "C" void exl_main(void* x0, void* x1) {
     (void)x1;
 
     exl::hook::Initialize();
-    GetMeasuredDeltaHook::InstallAtOffset(xcde::qol::offsets::applet::GetMeasuredDelta);
-    SetVSyncHook::InstallAtOffset(xcde::qol::offsets::dev_graph::SetVSync);
+
+    const auto mainBase = exl::util::modules::GetTargetStart();
+    Logging.Log(EXL_LOG_PREFIX "MAIN base=%p", reinterpret_cast<void*>(mainBase));
+
+    const bool timingReady =
+        MatchesPrologue(mainBase, xcde::qol::offsets::applet::GetMeasuredDelta,
+                        kGetMeasuredDeltaPrologue) &&
+        MatchesPrologue(mainBase, xcde::qol::offsets::dev_graph::SetVSync,
+                        kSetVSyncPrologue);
+
+    if (!timingReady) {
+        Logging.Log(EXL_LOG_PREFIX
+                    "Timing hooks not installed: loaded Program does not match the "
+                    "supported v1.1.2 build/prologue. Game behavior is unchanged.");
+        return;
+    }
+
+    InstallGuarded<GetMeasuredDeltaHook>(
+        "GetMeasuredDelta", mainBase, xcde::qol::offsets::applet::GetMeasuredDelta,
+        kGetMeasuredDeltaPrologue);
+    InstallGuarded<SetVSyncHook>(
+        "SetVSync", mainBase, xcde::qol::offsets::dev_graph::SetVSync,
+        kSetVSyncPrologue);
+
     if constexpr (xcde::qol::config::kForceAutoReduction) {
-        SetVariableResolutionHook::InstallAtOffset(xcde::qol::offsets::drs::SetVariableResolution);
-        IsVariableResolutionHook::InstallAtOffset(xcde::qol::offsets::drs::IsVariableResolution);
-        SetAutoReductionHook::InstallAtOffset(xcde::qol::offsets::drs::SetAutoReduction);
-        IsAutoReductionHook::InstallAtOffset(xcde::qol::offsets::drs::IsAutoReduction);
+        InstallGuarded<SetVariableResolutionHook>(
+            "SetVariableResolution", mainBase,
+            xcde::qol::offsets::drs::SetVariableResolution,
+            kSetVariableResolutionPrologue);
+        InstallGuarded<IsVariableResolutionHook>(
+            "IsVariableResolution", mainBase,
+            xcde::qol::offsets::drs::IsVariableResolution,
+            kIsVariableResolutionPrologue);
+        InstallGuarded<SetAutoReductionHook>(
+            "SetAutoReduction", mainBase, xcde::qol::offsets::drs::SetAutoReduction,
+            kSetAutoReductionPrologue);
+        InstallGuarded<IsAutoReductionHook>(
+            "IsAutoReduction", mainBase, xcde::qol::offsets::drs::IsAutoReduction,
+            kIsAutoReductionPrologue);
     }
     if constexpr (xcde::qol::config::kForceNvnPresentInterval) {
-        NvnResolverHook::InstallAtOffset(xcde::qol::offsets::nvn::Resolver);
+        InstallGuarded<NvnResolverHook>(
+            "NvnResolver", mainBase, xcde::qol::offsets::nvn::Resolver,
+            kNvnResolverPrologue);
     }
 }
 
